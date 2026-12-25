@@ -1,19 +1,13 @@
+import { decode } from 'html-entities';
 import { useEffect } from "react";
 
 export default ({ questions, selectedAnswers, onPlayAgain, startConfetti }) => {
 
-    // Function to decode HTML entities
-    const decodeHTML = html => {
-        var txt = document.createElement('textarea');
-        txt.innerHTML = html;
-        return txt.value;
-    }
-
     // Calculate the number of correct answers
     const numCorrectAnswers = questions.reduce((acc, question, index) => {
         // Decode both the user-selected answer and the correct answer for comparison
-        const decodedSelectedAnswer = decodeHTML(selectedAnswers[index]);
-        const decodedCorrectAnswer = decodeHTML(question.correct_answer);
+        const decodedSelectedAnswer = selectedAnswers[index];
+        const decodedCorrectAnswer = decode(question.correct_answer);
 
         // Check if the decoded selected answer matches the decoded correct answer
         if (decodedSelectedAnswer === decodedCorrectAnswer) {
@@ -44,12 +38,12 @@ export default ({ questions, selectedAnswers, onPlayAgain, startConfetti }) => {
             {/* Display each question with user-selected and correct answers */}
             {questions.map((question, index) => (
                 <div key={index}>
-                    <p className="question">{decodeHTML(question.question)}</p>
+                    <p className="question">{decode(question.question)}</p>
                     <ul>
                         {question.answers.map((answer, idx) => {
-                            const decodedAnswer = decodeHTML(answer);
-                            const decodedSelectedAnswer = decodeHTML(selectedAnswers[index]);
-                            const decodedCorrectAnswer = decodeHTML(question.correct_answer);
+                            const decodedAnswer = answer;
+                            const decodedSelectedAnswer = selectedAnswers[index];
+                            const decodedCorrectAnswer = decode(question.correct_answer);
                             const isUserSelected = decodedSelectedAnswer === decodedAnswer;
                             const isCorrectAnswer = decodedCorrectAnswer === decodedAnswer;
                             // Determine the class for styling based on correctness of user's answer

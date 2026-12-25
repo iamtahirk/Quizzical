@@ -10,10 +10,11 @@ export default ({ question, answers, onSelect, selectedAnswer }) => {
             <ul className="answers">
                 {answers.map((answer, index) => (
                     <li key={index} onClick={() => onSelect(answer)} className={selectedAnswer === answer ? 'selected' : ''}>
-                        {decode(answer)}
+                        {answer}
                     </li>
                 ))}
             </ul>
         </div>
     );
 }
+
