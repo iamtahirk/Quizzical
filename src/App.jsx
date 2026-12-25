@@ -33,7 +33,7 @@ export default () => {
   const [showResults, setShowResults] = useState(false);
   const [confettiRun, setConfettiRun] = useState(false);
   const [windowSize, setWindowSize] = useState({ width: undefined, height: undefined });
-  const [hasFetchedQuestions, setHasFetchedQuestions] = useState(false);
+
   const [showButton, setShowButton] = useState(false);
 
   // useEffects
@@ -65,22 +65,12 @@ export default () => {
           setShowButton(true);
         }
       }
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         getQuestions();
       }, 1200);
+      return () => clearTimeout(timer);
     }
   }, [customURL, menuScreen]);
-
-  // Show correct answers in console (Cheat 😁)
-  useEffect(() => {
-    if (allQuestions.length > 0 && !hasFetchedQuestions) {
-
-      // Log correct answers once questions are fetched
-      const allAnswersList = allQuestions.map(question => question.correct_answer);
-      console.log('Correct Answers: ', allAnswersList.map(answer => decode(answer)));
-      setHasFetchedQuestions(true);
-    }
-  }, [allQuestions, hasFetchedQuestions]);
 
   // Functions
   const handleWindowSize = () => {
@@ -116,7 +106,7 @@ export default () => {
     setCustomURL('');
     setSelectedAnswers([]);
     setAllQuestions([]);
-    setHasFetchedQuestions(false);
+
     setConfettiRun(false);
     setMenuScreen(true);
     setShowResults(false);
@@ -128,7 +118,7 @@ export default () => {
   };
 
   // Check if all answers are selected to avoid Button Click
-  const allQuestionsAnswered = selectedAnswers.length === allQuestions.length;
+  const allQuestionsAnswered = allQuestions.length > 0 && allQuestions.every((_, index) => Boolean(selectedAnswers[index]));
 
   return (
     <>
@@ -155,7 +145,7 @@ export default () => {
           ))}
             {allQuestions.length > 0 ? 
               <div className='answer-buttons'>
-                <button className='btn-secondary' disabled={!allQuestions.length || !allQuestions.every((question, index) => selectedAnswers[index])} onClick={handleCheckAnswers}
+                <button className='btn-secondary' disabled={!allQuestionsAnswered} onClick={handleCheckAnswers}
                 title={allQuestionsAnswered ? "" : "Please select an answer for each question!!"}>Check Answers</button>
 
                 <button onClick={handlePlayAgain} className="btn-secondary">Restart</button>
