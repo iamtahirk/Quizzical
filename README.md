@@ -1,51 +1,36 @@
-# Quizzical - A React Quiz Application
+# Quizzical
 
-Quizzical is a React-based quiz application that allows users to test their knowledge across various categories and difficulties.
+[Play Quizzical](https://quizzical-scrim.netlify.app/)
 
-## Overview
+Build a multiple-choice quiz around a favourite subject or leave the category open for a mixed round.
 
-Quizzical is a solo project recommended by [Bob Ziroll](https://twitter.com/bobziroll), an instructor at [Scrimba](https://scrimba.com/). It is built as part of the learning journey through the [Frontend Developer Career Path](https://scrimba.com/learn/frontend) offered by Scrimba.
+![Quizzical start screen with question count, category and difficulty controls](quizzical-start.jpg)
 
+## Play a round
 
-## Features
+- Choose 5, 10, 15 or 20 questions, then set a category and difficulty.
+- Select an answer for each question. Answer choices are shuffled for every round.
+- Check your score, review the answers and play again. A perfect score triggers confetti.
 
-- Users can select the number of questions, category, and difficulty level before starting the quiz.
-- Shuffle answers for each question to avoid predictability.
-- Once all questions are answered, users can check their results.
-- The application displays the number of correct answers out of the total questions.
-- Confetti animation celebrates the user's success if all answers are correct.
+## How it works
 
+React manages the quiz settings, selected answers and results. Axios fetches questions from the [Open Trivia Database](https://opentdb.com/). The app decodes HTML entities before displaying the answers.
 
-## Installation
+## Run locally
 
-To run the application locally, follow these steps:
+With Node.js and npm installed, run
 
-1. Clone the repository: `git clone https://github.com/iamtahirk/Quizzical.git`
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-4. Visit `http://localhost:5173/` in your browser to use the application.
-  
-## How to Use
+```sh
+git clone https://github.com/iamtahirk/Quizzical.git
+cd Quizzical
+npm install
+npm run dev
+```
 
-1. Visit the [Quizzical App](https://quizzical-scrim.netlify.app/) website.
-2. Select the number of questions, category, and difficulty level from the dropdown menus.
-3. Click the "Start Quiz" button to begin the quiz.
-4. Answer each question by selecting one of the provided options.
-5. After answering all questions, click the "Check Answers" button to see your results.
-6. The application will display the number of correct answers out of the total questions.
-7. You can play the quiz again by clicking the "Play Again" button.
+Open the local URL printed by Vite. To test a production build, run `npm run build` followed by `npm run preview`.
+
+**Built with** React, Vite, CSS, Axios, html-entities and react-confetti.
 
 ## Credits
 
-- This project was recommended by [Bob Ziroll](https://twitter.com/bobziroll), an instructor at [Scrimba](https://scrimba.com/).
-- The quiz questions are fetched from the [Open Trivia Database](https://opentdb.com/).
-
-## Technologies Used
-
-- React.js
-- Axios for API requests
-- React Confetti for celebration animation
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+A solo project from the [Scrimba Frontend Developer Career Path](https://scrimba.com/learn/frontend), suggested by [Bob Ziroll](https://github.com/bobziroll).
